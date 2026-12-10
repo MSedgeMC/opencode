@@ -153,7 +153,6 @@ const pinnedSessionBindingCommands = [
 ] as const
 
 const appBindingCommands = [
-  "command.palette.show",
   "model.list",
   "model.cycle_recent",
   "model.cycle_recent_reverse",
@@ -1334,6 +1333,12 @@ function App() {
 
   Keymap.createLayer(() => ({
     bindings: appBindingCommands,
+  }))
+
+  // The palette stays reachable from modes that claim input, such as a question form.
+  Keymap.createLayer(() => ({
+    mode: "global",
+    bindings: ["command.palette.show"],
   }))
 
   Keymap.createLayer(() => ({
