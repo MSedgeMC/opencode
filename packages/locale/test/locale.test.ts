@@ -55,6 +55,12 @@ describe("locale cookies", () => {
     expect(localeFromCookieHeader(null)).toBeNull()
     expect(clearCookie()).toContain("Max-Age=0")
   })
+
+  test("ignores a cookie value that is not valid percent-encoding", () => {
+    expect(localeFromCookieHeader("oc_locale=%")).toBeNull()
+    expect(localeFromCookieHeader("other=1; oc_locale=100%")).toBeNull()
+    expect(localeFromCookieHeader("oc_locale=%64%65")).toBe("de")
+  })
 })
 
 describe("locale detection", () => {

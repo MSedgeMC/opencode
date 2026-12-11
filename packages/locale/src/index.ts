@@ -180,7 +180,11 @@ export function localeFromCookieHeader(header: string | null) {
     ?.slice(`${LOCALE_COOKIE}=`.length)
 
   if (!raw) return null
-  return parseLocale(decodeURIComponent(raw))
+  try {
+    return parseLocale(decodeURIComponent(raw))
+  } catch {
+    return null
+  }
 }
 
 export function cookie(locale: Locale) {
